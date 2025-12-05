@@ -1,0 +1,35 @@
+# Aqui se configuran los contenedores
+services:
+  imcform:
+    image: client:v1.0.3
+    build:
+      context: ./imc-client
+      args:
+        API_HOST: localhost
+        API_PORT: 8081
+        API_BASE: /imc
+    container_name: imc-cliente
+    ports:
+      - "3000:80"
+    networks:
+      - i2ex-sqm-net
+
+  calculator:
+    image: calculator:v1.0.3
+    build:
+      context: ./backend
+    container_name: imc-backend
+    ports:
+      - "8081:8080"
+    networks:
+      - i2ex-sqm-net
+    depends_on:
+      - imcform
+
+networks:
+  i2ex-sqm-net:
+    external: true
+
+volumes:
+  i2ex-sqm-volume:
+    external: true
